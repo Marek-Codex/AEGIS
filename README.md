@@ -2,34 +2,41 @@
 
 # AEGIS
 
-**Automated Essentials for Gaming Installation System**
+**One command. Ready for any PC game.**
 
-[![Validation](https://github.com/Marek-Codex/AEGIS/actions/workflows/validate.yml/badge.svg)](https://github.com/Marek-Codex/AEGIS/actions/workflows/validate.yml)
+![README visits](https://count.getloli.com/@marek-codex.aegis?theme=booru-lewd)
+
+[![Validation](https://img.shields.io/github/actions/workflow/status/Marek-Codex/AEGIS/validate.yml?branch=main&style=flat-square&label=Validation&logo=githubactions&logoColor=white)](https://github.com/Marek-Codex/AEGIS/actions/workflows/validate.yml)
+[![Latest Release](https://img.shields.io/github/v/release/Marek-Codex/AEGIS?style=flat-square&color=3CA0FF&label=Release)](https://github.com/Marek-Codex/AEGIS/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Marek-Codex/AEGIS/total?style=flat-square&color=A03CFF&label=Downloads)](https://github.com/Marek-Codex/AEGIS/releases)
+[![Stars](https://img.shields.io/github/stars/Marek-Codex/AEGIS?style=flat-square&color=F0B35A&label=Stars)](https://github.com/Marek-Codex/AEGIS/stargazers)
+
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-3CA0FF?style=flat-square&logo=windows&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-07111C?style=flat-square&logo=powershell&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-A03CFF?style=flat-square)
+![Zero Binaries](https://img.shields.io/badge/Pure%20PS1-Zero%20Binaries-4ED6A7?style=flat-square)
+[![License](https://img.shields.io/badge/license-MIT-A03CFF?style=flat-square)](LICENSE)
 
 </div>
 
-One script that sets up a fresh Windows machine with the shared runtimes PC games expect. It checks WinGet (and bootstraps the latest stable release if Windows doesn't have it working yet), installs everything via exact package IDs, and leaves zero bloat behind.
+**Automated Essentials for Gaming Installation System** — a clean-room, single-script spiritual successor to `PC-Gaming-Redists`. One command sets up a fresh Windows machine with the shared runtimes PC games expect via WinGet and Windows optional features.
 
-No bundled binaries in git, no registry folklore, no debloat scripts, no browsers or launchers.
+No bundled binaries in git, no registry folklore, no debloat presets, no browsers or launchers.
 
 ## Quick start
 
-Open **PowerShell** (you don't need to open it as admin; AEGIS asks once when it's ready to install) and run:
+Open **PowerShell** (you don't need to open it as admin; AEGIS elevates once when it's ready to install) and run:
 
 ```powershell
 irm https://raw.githubusercontent.com/Marek-Codex/AEGIS/main/Install.ps1 | iex
 ```
 
-Or download [`Install.bat`](Install.bat) and double-click it. If `Install.ps1` is in the same folder, it runs that copy; otherwise it grabs the latest script from GitHub into `%TEMP%` and cleans up after itself.
+Or download [`Install.bat`](Install.bat) and double-click it. If `Install.ps1` is beside it, the batch file uses that copy; otherwise it pulls the current script into `%TEMP%` and cleans up after itself.
 
-> For a pinned build instead of `main`, grab `AEGIS-<version>.bat` or `Install.ps1` from [Releases](https://github.com/Marek-Codex/AEGIS/releases/latest).
+> Want a pinned release instead of `main`? Grab `AEGIS-<version>.bat` or `Install.ps1` from [Releases](https://github.com/Marek-Codex/AEGIS/releases/latest).
 
 ## What it installs
 
-Running AEGIS without flags opens a single-screen toggle menu. Everything below is **on by default** except `Legacy`, which you can toggle on if an older game needs it:
+Running AEGIS without flags opens a single-screen toggle menu. Everything below is **on by default** except `Legacy`, which you can flip on if an older game needs it:
 
 | Group | Default | What's in it |
 | --- | --- | --- |
@@ -45,7 +52,7 @@ Running AEGIS without flags opens a single-screen toggle menu. Everything below 
 - **WinGet bootstrap:** If `winget` is missing or broken on a fresh install, AEGIS grabs the latest stable `winget-cli` release from GitHub, verifies its SHA-256 hash and Microsoft Authenticode signature, and installs it.
 - **Logs:** Every run writes a full log under `%TEMP%\AEGIS-<COMPUTERNAME>-<TIMESTAMP>-<PID>.log`. Press `L` at the end of an interactive run to open it.
 
-## CLI & unattended usage
+## CLI & unattended
 
 ```powershell
 # Unattended install of the default stack (-Unattend works too)
@@ -67,9 +74,12 @@ Running AEGIS without flags opens a single-screen toggle menu. Everything below 
 .\Install.ps1 -List
 ```
 
-### `autounattend.xml` (`FirstLogonCommands`)
+Exit codes: `0` = success (or UAC cancelled), `1` = fatal error, `2` = one or more items failed or the elevated window was closed early.
 
-Run under `FirstLogonCommands` (once a real user session exists so WinGet works):
+<details>
+<summary><code>autounattend.xml</code> (<code>FirstLogonCommands</code>) example for fresh Windows installs</summary>
+
+Run under `FirstLogonCommands` once a real user session exists so WinGet works:
 
 ```xml
 <SynchronousCommand wcm:action="add">
@@ -80,7 +90,25 @@ Run under `FirstLogonCommands` (once a real user session exists so WinGet works)
 </SynchronousCommand>
 ```
 
-Exit codes: `0` = success (or UAC cancelled), `1` = fatal error, `2` = one or more items failed or the elevated window was closed early.
+</details>
+
+## Stats & Star History
+
+<div align="center">
+
+<a href="https://star-history.com/#Marek-Codex/AEGIS&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Marek-Codex/AEGIS&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Marek-Codex/AEGIS&type=Date" />
+    <img alt="AEGIS Star History Chart" src="https://api.star-history.com/svg?repos=Marek-Codex/AEGIS&type=Date" width="600" />
+  </picture>
+</a>
+
+![Last Commit](https://img.shields.io/github/last-commit/Marek-Codex/AEGIS?style=flat-square&color=3CA0FF&label=Last%20Commit)
+![Repo Size](https://img.shields.io/github/repo-size/Marek-Codex/AEGIS?style=flat-square&color=A03CFF&label=Repo%20Size)
+![Commit Activity](https://img.shields.io/github/commit-activity/m/Marek-Codex/AEGIS?style=flat-square&color=4ED6A7&label=Commits%2Fmo)
+
+</div>
 
 ## Credit
 
